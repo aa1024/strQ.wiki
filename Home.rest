@@ -1,9 +1,3 @@
-
-.. index:: lib;str
-
-
-.. _lib-str-label:
-
 ===
 str
 ===
@@ -18,9 +12,9 @@ stc
 
 startcase "an example string" -> "An Example String"
 
-:param string: 
+:param x: String
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -34,11 +28,11 @@ sc
 
 Snakecase : underscore separated text , but the case is preserverd
 
-:param string: 
+:param x: String
 
 :returns: underscore separated text without any case changes.
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -52,11 +46,11 @@ tc
 
 Traincase : hyphen separated text , but the case is preserverd
 
-:param string: 
+:param x: String
 
 :returns: hyphen separated text without any case changes.
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -70,15 +64,15 @@ us
 
 Camel case to lower case underscore separated
 
-:param x: string in camel case form
+:param x: String in camel case form or space separated
 
 :returns: underscore separated text
 
-.. code-block:: R
+.. code-block:: q
 
 
 
-    q).str.us
+    q).str.us"spaceSeparated text"
 
 .. _lib-str-cc-label:
 
@@ -88,15 +82,15 @@ cc
 
 To camel case
 
-:param String: containing underscores, hyphens or spaces
+:param x: String containing underscores, hyphens or spaces
 
 :returns: Camel case string
 
-.. code-block:: R
+.. code-block:: q
 
 
 
-    q).str.cc"underscoreSeparatedText"
+    q).str.cc"underscore_separated_text"
 
 .. _lib-str-ucc-label:
 
@@ -106,11 +100,11 @@ ucc
 
 Uncamelcase - Camel case to space separated text , case is preserved
 
-:param String: Camel case string
+:param x: Camel case string
 
 :returns: Space separated string
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -124,11 +118,11 @@ fc
 
 Swap/Flip case
 
-:param String: 
+:param x: String
 
 :returns: String with case swapped
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -142,12 +136,12 @@ sfl
 
 Space fill
 
-:param int: 
-:param String: 
+:param x: int
+:param y: String
 
 :returns: String left padded with space
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -161,12 +155,12 @@ sfr
 
 Space fill from right
 
-:param int: 
-:param String: 
+:param x: int
+:param y: String
 
 :returns: String right padded with space
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -180,12 +174,12 @@ sflb
 
 Space fill from left for list of strings
 
-:param int: 
-:param String: 
+:param x: int
+:param y: String
 
 :returns: String left padded with space
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -199,12 +193,12 @@ sfrb
 
 Space fill from right for list of strings
 
-:param int: 
-:param String: 
+:param x: int
+:param y: String
 
 :returns: String right padded with space
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -218,12 +212,12 @@ zfl
 
 zero fill
 
-:param int: 
-:param String: 
+:param x: int
+:param y: String
 
 :returns: String left padded with zero
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -237,12 +231,12 @@ zfr
 
 zero fill from right
 
-:param int: 
-:param String: 
+:param x: int
+:param y: String
 
 :returns: String right padded with zero
 
-.. code-block:: R
+.. code-block:: q
 
 
 
@@ -256,23 +250,14 @@ strif
 
 handle the simple case otherwise flaten it to string
 
-.. code-block:: R
+:param x: String
 
+:returns: Converts the kdb objects to plain string
+
+.. code-block:: q
 
 
     q).str.strif[`test]
-.. code-block:: R
-
-
-
     q).str.strif[2#`test]
-.. code-block:: R
-
-
-
     q).str.strif[string `test]
-.. code-block:: R
-
-
-
     q).str.strif[string 2#`test]
